@@ -23,7 +23,10 @@ Actions or Dockerfile base images) — updates land as normal version-bump PRs i
 Add these alongside the default extend when a repo needs them:
 
 - `github>modem7/renovate-config:docker` — for repos with a Dockerfile using s6-overlay and
-  `ARG ALPINE_VERSION` / `ARG PYTHON_VERSION` pins.
+  `ARG ALPINE_VERSION` / `ARG PYTHON_VERSION` pins. Alpine is resolved against the
+  `python:<PYTHON_VERSION>-alpine<x.y>` tags, so a new Alpine release is only offered once that
+  image exists. This needs the `ARG ALPINE_VERSION` line directly followed by the
+  `ARG PYTHON_VERSION` line; otherwise Alpine gets no updates.
 - `github>modem7/renovate-config:automergePatch` — automerge patch updates, not just digests.
 - `github>modem7/renovate-config:automergeDigest` — automerge digest updates outside office hours
   (already included via `automergePatch`).
